@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage {
 
   meta = {
     description = "Temporary repo for the Lufus Rust rewrite";
-    mainProgram = "Rusfus";
+    mainProgram = "rusfus";
     homepage = "https://github.com/Hogjects/Rusfus";
     license = lib.licenses.mpl20;
   };

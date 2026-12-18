@@ -24,7 +24,7 @@ pass_filenames = false
 [[repos.hooks]]
 id = "cargo-clippy"
 name = "cargo clippy"
-entry = "cargo clippy --all-targets --all-features -- -D warnings"
+entry = "cargo clippy --workspace --all-targets --all-features -- -D warnings"
 language = "system"
 types = ["rust"]
 pass_filenames = false
@@ -33,7 +33,7 @@ stages = ["pre-push"]
 [[repos.hooks]]
 id = "cargo-test"
 name = "cargo test"
-entry = "cargo test --all-features"
+entry = "cargo test --workspace --all-features"
 language = "system"
 types = ["rust"]
 pass_filenames = false

@@ -1,0 +1,14 @@
+[package]
+name = "rusfus-flashing"
+description = "Library to flash ISO files into bootable USB sticks"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["flashing", "usb", "iso", "disk-utility"]
+categories = ["filesystem", "os"]
+
+[lints]
+workspace = true
