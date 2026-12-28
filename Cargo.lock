@@ -1186,6 +1186,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "5905ec755cc8386d7928353e4d356d2be3e89e81e5ca01fe630a1ca4d08dc175"
 
 [[package]]
+name = "flashlib"
+version = "0.1.0"
+
+[[package]]
 name = "flate2"
 version = "1.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2831,13 +2835,9 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "clap",
+ "flashlib",
  "indicatif",
- "rusfus-flashing",
 ]
-
-[[package]]
-name = "rusfus-flashing"
-version = "0.1.0"
 
 [[package]]
 name = "rusfus-gui"
@@ -2845,7 +2845,7 @@ version = "0.1.0"
 dependencies = [
  "eframe",
  "egui",
- "rusfus-flashing",
+ "flashlib",
 ]
 
 [[package]]

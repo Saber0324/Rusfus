@@ -1,5 +1,5 @@
 [package]
-name = "rusfus-flashing"
+name = "flashlib"
 description = "Library to flash ISO files into bootable USB sticks"
 version = "0.1.0"
 edition.workspace = true

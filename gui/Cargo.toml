@@ -16,7 +16,7 @@ name = "rusfus-gui"
 path = "src/main.rs"
 
 [dependencies]
-rusfus-flashing.workspace = true
+flashlib.workspace = true
 eframe = "0.38.1"
 egui = "0.38.1"
 
