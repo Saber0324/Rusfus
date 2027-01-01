@@ -19,7 +19,8 @@ pub enum Error {
 #[cfg(test)]
 mod error_tests {
     use super::*;
-    use crate::{Read, Write, flash};
+    use crate::flash;
+    use std::io::{Read, Write};
     struct FailingReader;
 
     impl Read for FailingReader {
