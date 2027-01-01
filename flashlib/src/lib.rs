@@ -1,4 +1,5 @@
 use std::io::{self, Read, Write};
+use std::ops::ControlFlow;
 
 mod error;
 pub use error::Error;
@@ -9,7 +10,7 @@ pub fn flash<R, W, P>(input: &mut R, output: &mut W, mut report_progress: P) -> 
 where
     R: Read,
     W: Write,
-    P: FnMut(u64),
+    P: FnMut(u64) -> ControlFlow<()>,
 {
     let mut buffer: Vec<u8> = vec![0; CHUNK_SIZE];
     let mut written = 0u64;
@@ -24,7 +25,10 @@ where
         written += read as u64;
 
         output.write_all(&buffer[..read]).map_err(Error::Write)?;
-        report_progress(written);
+        match report_progress(written) {
+            ControlFlow::Continue(()) => {}
+            ControlFlow::Break(()) => break,
+        }
     }
     output.flush().map_err(Error::Flush)?;
     Ok(written)
@@ -41,6 +45,7 @@ mod flash_tests {
 
         let progress = |x| {
             last = x;
+            ControlFlow::Continue(())
         };
 
         let flashed = flash(&mut &input[..], &mut output, progress).expect("Flash failed\n");

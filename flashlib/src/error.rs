@@ -59,7 +59,7 @@ mod error_tests {
     }
 
     fn fake_run<R: Read, W: Write>(mut input: R, mut output: W) -> Result<u64, super::Error> {
-        let progress = |_| {};
+        let progress = |_| std::ops::ControlFlow::Continue(());
         flash(&mut input, &mut output, progress)
     }
 
