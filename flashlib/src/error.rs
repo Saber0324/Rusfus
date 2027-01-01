@@ -11,6 +11,9 @@ pub enum Error {
 
     #[error("Failed to read from the buffer")]
     Read(#[source] io::Error),
+
+    #[error("Flashing process cancelled by caller")]
+    Cancelled,
 }
 
 #[cfg(test)]

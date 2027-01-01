@@ -25,9 +25,9 @@ where
         written += read as u64;
 
         output.write_all(&buffer[..read]).map_err(Error::Write)?;
-        match report_progress(written) {
-            ControlFlow::Continue(()) => {}
-            ControlFlow::Break(()) => break,
+
+        if report_progress(written).is_break() {
+            return Err(Error::Cancelled);
         }
     }
     output.flush().map_err(Error::Flush)?;
@@ -77,5 +77,26 @@ mod flash_tests {
     fn smaller_than_buf() {
         let buf = range_to_buf(0..CHUNK_SIZE / 2 + 23);
         compare_input(&buf);
+    }
+
+    #[test]
+    fn cancelled_flash() {
+        let mut writes = 0;
+        let progress = |_| {
+            writes += 1;
+            if writes < 2 {
+                ControlFlow::Continue(())
+            } else {
+                ControlFlow::Break(())
+            }
+        };
+        let input = range_to_buf(0..CHUNK_SIZE * 2 + 1);
+        let mut output = Vec::new();
+
+        let reported = flash(&mut &input[..], &mut output, progress);
+
+        assert!(matches!(reported, Err(Error::Cancelled)));
+        assert_eq!(writes, 2);
+        assert_eq!(output, input[..CHUNK_SIZE * 2]);
     }
 }
