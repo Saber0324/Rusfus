@@ -1,9 +1,8 @@
 use std::io::{self, Read, Write};
 use std::ops::ControlFlow;
 
+use crate::CHUNK_SIZE;
 use crate::error::Error;
-/// 4 MB
-const CHUNK_SIZE: usize = 4 * 1024 * 1024;
 
 pub fn flash<R, W, P>(input: &mut R, output: &mut W, mut report_progress: P) -> Result<u64, Error>
 where
@@ -19,11 +18,13 @@ where
             Ok(0) => break,
             Ok(n) => n,
             Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
-            Err(e) => return Err(Error::Read(e)),
+            Err(e) => return Err(Error::ImageRead(e)),
         };
         written += read as u64;
 
-        output.write_all(&buffer[..read]).map_err(Error::Write)?;
+        output
+            .write_all(&buffer[..read])
+            .map_err(Error::TargetWrite)?;
 
         if report_progress(written).is_break() {
             return Err(Error::Cancelled);
@@ -36,6 +37,7 @@ where
 #[cfg(test)]
 mod flash_tests {
     use super::*;
+    use crate::range_to_buf;
 
     fn compare_input(input: &[u8]) {
         let mut output = Vec::new();
@@ -52,13 +54,6 @@ mod flash_tests {
         assert_eq!(flashed, output.len() as u64);
         assert_eq!(input, output);
         assert_eq!(last, output.len() as u64);
-    }
-
-    fn range_to_buf(range: std::ops::Range<usize>) -> Vec<u8> {
-        range
-            .map(|n| (n * 2 / 3) % 251)
-            .map(|n| u8::try_from(n).expect("Infallible due to the modulus operation"))
-            .collect::<Vec<_>>()
     }
 
     #[test]
