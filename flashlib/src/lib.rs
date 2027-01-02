@@ -4,6 +4,7 @@ mod verify;
 
 pub use error::Error;
 pub use flash::flash;
+pub use verify::verify;
 /// 4 MB
 pub const CHUNK_SIZE: usize = 4 * 1024 * 1024;
 
