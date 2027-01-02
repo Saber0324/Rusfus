@@ -6,14 +6,20 @@ pub enum Error {
     #[error("Failed to flush the writer")]
     Flush(#[source] io::Error),
 
-    #[error("Failed to write to buffer")]
-    Write(#[source] io::Error),
+    #[error("Failed to write to target")]
+    TargetWrite(#[source] io::Error),
 
-    #[error("Failed to read from the buffer")]
-    Read(#[source] io::Error),
+    #[error("Failed to read from the image")]
+    ImageRead(#[source] io::Error),
 
-    #[error("Flashing process cancelled by caller")]
+    #[error("Failed to read from the target")]
+    TargetRead(#[source] io::Error),
+
+    #[error("Process cancelled by caller")]
     Cancelled,
+
+    #[error("Mismatch in contents at offset: {0}")]
+    Mismatch(u64),
 }
 
 #[cfg(test)]
@@ -72,14 +78,14 @@ mod error_tests {
         let output: &mut [u8] = &mut [];
         let reported = fake_run(FailingReader, output);
 
-        assert!(matches!(reported, Err(super::Error::Read(_))));
+        assert!(matches!(reported, Err(super::Error::ImageRead(_))));
     }
 
     #[test]
     fn bad_write() {
         let reported = fake_run(&[0u8] as &[u8], FailingWriter);
 
-        assert!(matches!(reported, Err(super::Error::Write(_))));
+        assert!(matches!(reported, Err(super::Error::TargetWrite(_))));
     }
 
     #[test]
